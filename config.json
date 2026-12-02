@@ -1,0 +1,15 @@
+{
+  "displayName": "ML-assisted Directed Evolution (ProteusAI, finetuning)",
+  "description": "Train a random-forest ensemble on your measured protein sequences and fitness scores with ProteusAI, then search for improved mutants with a genetic algorithm. Reports the cross-validation and held-out R2 live; the run's product is search_results.csv. There is no model to serve.",
+  "gpuType": "T4",
+  "memory": "24Gi",
+  "cpu": 4,
+  "inputs": [
+    {"name": "csvFile", "type": "file", "extension": ["csv"], "required": true, "displayName": "Training Data",
+     "descr": "CSV file with experimental training data: one row per measured sequence, with a column of amino-acid sequences and a column of numeric fitness scores. Rows without a score are dropped."},
+    {"name": "sequenceColumn", "type": "text", "required": true, "displayName": "Sequence Column",
+     "descr": "The name of the CSV column that holds the sequences, for example sequence."},
+    {"name": "fitnessScoreColumn", "type": "text", "required": true, "displayName": "Fitness Score Column",
+     "descr": "The name of the CSV column that holds the numeric fitness score (higher is better), for example score."}
+  ]
+}

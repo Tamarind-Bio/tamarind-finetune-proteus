@@ -1,0 +1,30 @@
+--- a/src/proteusAI/Model/model.py
++++ b/src/proteusAI/Model/model.py
+@@ -31,6 +31,19 @@
+ from proteusAI.Library import Library
+ from proteusAI.Protein import Protein
+ from proteusAI.ml_tools.torch_tools import GP, computeR2, predict_gp
++
++
++def _tamarind_fold_event(fold, val_r2):
++    """Tamarind finetuning repo patch (patches/fold_events.patch): append one cross-validation fold's validation R2 to the CSV
++    named by $PROTEUS_FOLD_LOG, which the training script tails into live metrics. A no-op when the variable is unset."""
++    path = os.environ.get("PROTEUS_FOLD_LOG")
++    if not path:
++        return
++    new = not os.path.exists(path)
++    with open(path, "a") as fh:
++        if new:
++            fh.write("fold,val_r2\n")
++        fh.write(f"{fold},{float(val_r2)!r}\n")
+ 
+ current_path = os.path.dirname(os.path.abspath(__file__))
+ root_path = os.path.join(current_path, "..")
+@@ -569,6 +582,7 @@
+                 self._model.fit(x_train_fold, y_train_fold)
+                 val_r2 = self._model.score(x_val_fold, y_val_fold)
+                 fold_results.append(val_r2)
++                _tamarind_fold_event(i + 1, val_r2)
+                 ensemble.append(self._model)
+ 
+                 # conformal prediction
