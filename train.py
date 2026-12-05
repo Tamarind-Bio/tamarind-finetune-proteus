@@ -59,6 +59,10 @@ def main():
     if not Path(PROTEUS_PYTHON).exists():
         raise SystemExit(f"[proteus] the ProteusAI interpreter {PROTEUS_PYTHON} does not exist; the image sets PROTEUS_PYTHON.")
 
+    # The architecture, because nothing pretrained is finetuned: the ensemble is a random forest on one-hot encodings
+    # (model_type="rf", x="ohe"), and the baked ESM2 650M embeddings are computed and then never read (README).
+    tm.base_model("proteusai-rf-ohe")
+
     run_dir = Path(tm.run_dir())
     work = Path(tempfile.mkdtemp(prefix="proteus-", dir=run_dir))
     results_dir = work / "results"
