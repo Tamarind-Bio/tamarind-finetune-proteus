@@ -49,7 +49,7 @@ RUN conda run -n proteusAI python -c "import esm; esm.pretrained.esm2_t33_650M_U
 # --- the Tamarind SDK, in its own Python 3.11 environment -------------------------------------------------------------------------
 # The SDK comes from a tarball of the pinned commit (PyPI 0.7.1 lacks tm.log_dataset and @tm.splitter).
 RUN conda create -y -p /opt/conda/envs/tmsdk python=3.11 pip && conda clean -afy
-RUN /opt/conda/envs/tmsdk/bin/python -m pip install https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz
+RUN /opt/conda/envs/tmsdk/bin/python -m pip install https://github.com/Tamarind-Bio/tamarind-cli/archive/c8aca7ebf7a488032334caa7f3eb719caeb75183.tar.gz
 # `python` (run.sh) is the SDK interpreter; the worker is started by its absolute path.
 ENV PATH=/opt/conda/envs/tmsdk/bin:$PATH \
     PROTEUS_PYTHON=/opt/conda/envs/proteusAI/bin/python

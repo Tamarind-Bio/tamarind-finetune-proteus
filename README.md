@@ -95,11 +95,11 @@ from `dl.fbaipublicfiles.com` at image build.
 ```bash
 # contract tests only (what CI runs)
 uv run --python 3.12 --with pytest \
-  --with https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz pytest tests -q
+  --with https://github.com/Tamarind-Bio/tamarind-cli/archive/c8aca7ebf7a488032334caa7f3eb719caeb75183.tar.gz pytest tests -q
 # the real library: a Python 3.8 environment with ProteusAI checked out at b4584dc, patched, and installed with its dependencies
 #   git apply patches/fold_events.patch   (inside the checkout; then pip install --no-deps -e <checkout>)
 PROTEUS_TEST_PYTHON=/path/to/py38/bin/python uv run --python 3.12 --with pytest \
-  --with https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz pytest tests -q
+  --with https://github.com/Tamarind-Bio/tamarind-cli/archive/c8aca7ebf7a488032334caa7f3eb719caeb75183.tar.gz pytest tests -q
 ```
 
 `tests/` build the CSV in code; no data file is committed. `tm_track.py` and `dev/check_conformance.py` are shared across the Tamarind
